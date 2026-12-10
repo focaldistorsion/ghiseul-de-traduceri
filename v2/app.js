@@ -45,10 +45,11 @@ if (aboutModal && aboutOpen && aboutClose) {
   });
 }
 
-// Register table filter tabs (#tarife)
-const filterButtons = [...document.querySelectorAll('.lang-tab[data-filter]')];
+// Register table filter tabs + ledger index (#tarife)
+const filterButtons = [...document.querySelectorAll('[data-filter]')];
 const registerRows = [...document.querySelectorAll('#register-body tr[data-lang]')];
 const registerCount = document.querySelector('#register-count');
+const registerSection = document.querySelector('#tarife');
 
 function applyRegisterFilter(filter) {
   let visibleCount = 0;
@@ -71,6 +72,17 @@ function applyRegisterFilter(filter) {
 filterButtons.forEach(btn => {
   btn.addEventListener('click', () => {
     applyRegisterFilter(btn.dataset.filter || 'all');
+  });
+});
+
+// Hero language flag pills jump directly to filtered register
+document.querySelectorAll('[data-jump-lang]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const lang = btn.dataset.jumpLang || 'all';
+    applyRegisterFilter(lang);
+    if (registerSection) {
+      registerSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
   });
 });
 
@@ -97,6 +109,7 @@ const CATALOG = {
   }
 };
 
+const fisaSection = document.querySelector('#fisa');
 const fisaDocsList = document.querySelector('#fisa-docs-list');
 const fisaTotal = document.querySelector('#fisa-total');
 const fisaContext = document.querySelector('#fisa-context');
@@ -191,10 +204,9 @@ function renderFisaChecklist() {
   fisaDocsList.replaceChildren(...nodes);
 }
 
-fisaLangButtons.forEach(btn => {
-  btn.addEventListener('click', () => {
-    const nextLang = btn.dataset.fisaLang;
-    if (!nextLang || !CATALOG[nextLang] || nextLang === fisaState.lang) return;
+function setFisaLang(nextLang) {
+  if (!nextLang || !CATALOG[nextLang]) return;
+  if (nextLang !== fisaState.lang) {
     fisaState.lang = nextLang;
     fisaState.selected = new Set(CATALOG[nextLang].defaults);
     fisaLangButtons.forEach(b => {
@@ -202,6 +214,22 @@ fisaLangButtons.forEach(btn => {
     });
     renderFisaChecklist();
     updateFisaSummary();
+  }
+}
+
+fisaLangButtons.forEach(btn => {
+  btn.addEventListener('click', () => {
+    setFisaLang(btn.dataset.fisaLang);
+  });
+});
+
+// Language cards (#limbi) jump directly to estimator with selected language
+document.querySelectorAll('[data-pick-lang]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    setFisaLang(btn.dataset.pickLang);
+    if (fisaSection) {
+      fisaSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
   });
 });
 

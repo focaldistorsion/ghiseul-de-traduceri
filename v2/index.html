@@ -14,6 +14,46 @@
   <script src="app.js" defer></script>
 </head>
 <body>
+  <!-- Stylized archival SVG flag symbols -->
+  <svg class="svg-sprite" aria-hidden="true" focusable="false">
+    <symbol id="flag-de" viewBox="0 0 28 20">
+      <rect width="28" height="20" rx="2" fill="#c79a3b"/>
+      <rect width="28" height="13.34" fill="#86222f"/>
+      <rect width="28" height="6.67" fill="#1b2224"/>
+      <rect x="0.5" y="0.5" width="27" height="19" rx="1.5" fill="none" stroke="rgba(16,36,40,0.22)"/>
+    </symbol>
+    <symbol id="flag-at" viewBox="0 0 28 20">
+      <rect width="28" height="20" rx="2" fill="#86222f"/>
+      <rect y="6.67" width="28" height="6.66" fill="#f7f5ee"/>
+      <rect x="0.5" y="0.5" width="27" height="19" rx="1.5" fill="none" stroke="rgba(16,36,40,0.22)"/>
+    </symbol>
+    <symbol id="flag-uk" viewBox="0 0 28 20">
+      <clipPath id="uk-clip"><rect width="28" height="20" rx="2"/></clipPath>
+      <g clip-path="url(#uk-clip)">
+        <rect width="28" height="20" fill="#1c3554"/>
+        <path d="M0 0L28 20M28 0L0 20" stroke="#f7f5ee" stroke-width="4"/>
+        <path d="M0 0L28 20M28 0L0 20" stroke="#86222f" stroke-width="1.6"/>
+        <path d="M14 0V20M0 10H28" stroke="#f7f5ee" stroke-width="5.6"/>
+        <path d="M14 0V20M0 10H28" stroke="#86222f" stroke-width="3"/>
+      </g>
+      <rect x="0.5" y="0.5" width="27" height="19" rx="1.5" fill="none" stroke="rgba(16,36,40,0.22)"/>
+    </symbol>
+    <symbol id="flag-eu" viewBox="0 0 28 20">
+      <rect width="28" height="20" rx="2" fill="#1c3554"/>
+      <g fill="#c79a3b">
+        <circle cx="14" cy="4.2" r="1"/>
+        <circle cx="18.1" cy="5.9" r="1"/>
+        <circle cx="19.8" cy="10" r="1"/>
+        <circle cx="18.1" cy="14.1" r="1"/>
+        <circle cx="14" cy="15.8" r="1"/>
+        <circle cx="9.9" cy="14.1" r="1"/>
+        <circle cx="8.2" cy="10" r="1"/>
+        <circle cx="9.9" cy="5.9" r="1"/>
+      </g>
+      <rect x="0.5" y="0.5" width="27" height="19" rx="1.5" fill="none" stroke="rgba(16,36,40,0.22)"/>
+    </symbol>
+  </svg>
+
   <a class="skip-link" href="#continut">Sari la conținut</a>
 
   <div class="preview-bar">
@@ -32,6 +72,7 @@
 
       <nav id="main-nav" class="main-nav" aria-label="Navigare principală">
         <a href="#tarife">Tarife</a>
+        <a href="#limbi">Limbi</a>
         <a href="#fisa">Estimator</a>
         <a href="#cum">Cum merge</a>
         <a href="#intrebari">Întrebări</a>
@@ -47,64 +88,113 @@
   </header>
 
   <main id="continut">
-    <!-- 1. Hero -->
-    <section id="top" class="hero wrap">
-      <div class="hero-grid">
-        <div class="hero-copy">
-          <span class="kicker">TRADUCĂTORI AUTORIZAȚI MJ · DE · EN → RO</span>
-          <h1>Traduceri acte auto, <em>fără drumuri.</em></h1>
-          <p class="hero-lead">
-            Trimiți pozele, verificăm gratuit (0 lei) și primești prețul exact înainte să confirmi.
-          </p>
+    <!-- 1. Full-Height Hero -->
+    <section id="top" class="hero">
+      <div class="wrap hero-shell">
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <span class="kicker">TRADUCĂTORI AUTORIZAȚI MJ · ACTE AUTO</span>
+            <h1>Traduceri acte auto, <em>fără drumuri.</em></h1>
+            <p class="hero-lead">
+              Trimiți pozele, verificăm gratuit (0 lei) și primești prețul exact înainte să confirmi.
+            </p>
 
-          <div class="hero-actions">
-            <a class="btn btn-primary" href="comanda.html">Trimite actele ↗</a>
-            <a class="text-link" href="#tarife">Vezi tarifele ↓</a>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="comanda.html">Trimite actele ↗</a>
+              <a class="text-link" href="#tarife">Vezi tarifele ↓</a>
+            </div>
+
+            <div class="hero-flags" aria-label="Identificare rapidă după limbă">
+              <button type="button" class="hero-flag-pill" data-jump-lang="de">
+                <span class="flag-pair" aria-hidden="true">
+                  <svg class="flag-sm"><use href="#flag-de"/></svg>
+                  <svg class="flag-sm"><use href="#flag-at"/></svg>
+                </span>
+                <span><strong>Germană</strong> · de la 45 lei</span>
+              </button>
+
+              <button type="button" class="hero-flag-pill" data-jump-lang="en">
+                <span class="flag-pair" aria-hidden="true">
+                  <svg class="flag-sm"><use href="#flag-uk"/></svg>
+                  <svg class="flag-sm"><use href="#flag-eu"/></svg>
+                </span>
+                <span><strong>Engleză</strong> · de la 40 lei</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="hero-mat">
+            <div class="mat-meta">
+              <span>GHIȘEUL TĂU DIGITAL</span>
+              <span>DE · AT · UK · UE</span>
+            </div>
+
+            <div class="receipt-stage">
+              <div class="receipt" aria-label="Bon ilustrativ de verificare a documentelor">
+                <div class="receipt-head">
+                  <div class="receipt-brand">GHIȘEUL DE TRADUCERI</div>
+                  <div class="receipt-title">Bon de ghișeu <span id="ticket-number">nr. 1042</span></div>
+                </div>
+
+                <div class="receipt-rule"></div>
+
+                <div class="receipt-row"><span>LIMBI</span><strong>DE / EN → RO</strong></div>
+                <div class="receipt-row"><span>TARIF ORIENTATIV</span><strong>de la 40 lei / act</strong></div>
+                <div class="receipt-row"><span>PRIMUL PAS</span><strong>VERIFICARE DOSAR</strong></div>
+
+                <div class="receipt-rule"></div>
+
+                <div class="receipt-total">
+                  <span>VERIFICARE</span>
+                  <strong>0 LEI</strong>
+                </div>
+
+                <div class="receipt-barcode" aria-hidden="true"></div>
+              </div>
+
+              <svg class="official-stamp" viewBox="0 0 200 200" aria-hidden="true">
+                <defs>
+                  <path id="stamp-circle" d="M100 100 m-74 0 a74 74 0 1 1 148 0 a74 74 0 1 1 -148 0"/>
+                </defs>
+                <circle cx="100" cy="100" r="94" fill="rgba(255,254,251,0.78)" stroke="currentColor" stroke-width="3.5"/>
+                <circle cx="100" cy="100" r="88" fill="none" stroke="currentColor" stroke-width="1.3"/>
+                <circle cx="100" cy="100" r="56" fill="none" stroke="currentColor" stroke-width="1.4"/>
+                <text font-family="IBM Plex Mono, monospace" font-size="11.5" font-weight="600" fill="currentColor" letter-spacing="1.4">
+                  <textPath href="#stamp-circle" textLength="458" lengthAdjust="spacing">GHIȘEUL DE TRADUCERI · ACTE AUTO · DE · EN → RO · </textPath>
+                </text>
+                <text x="100" y="92" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" letter-spacing="2.2" fill="currentColor">VERIFICARE</text>
+                <text x="100" y="121" text-anchor="middle" font-family="Source Serif 4, Georgia, serif" font-size="25" font-weight="700" fill="currentColor">0 LEI</text>
+              </svg>
+            </div>
+
+            <div class="mat-meta">
+              <span>SINGURUL GHIȘEU FĂRĂ COADĂ</span>
+              <span>01 / ACTE AUTO</span>
+            </div>
           </div>
         </div>
 
-        <div class="hero-mat">
-          <div class="receipt-stage">
-            <div class="receipt" aria-label="Bon ilustrativ de verificare a documentelor">
-              <div class="receipt-head">
-                <div class="receipt-brand">GHIȘEUL DE TRADUCERI</div>
-                <div class="receipt-title">Bon de ghișeu <span id="ticket-number">nr. 1042</span></div>
-              </div>
-
-              <div class="receipt-rule"></div>
-
-              <div class="receipt-row"><span>LIMBI</span><strong>DE / EN → RO</strong></div>
-              <div class="receipt-row"><span>TARIF ORIENTATIV</span><strong>de la 40 lei / act</strong></div>
-
-              <div class="receipt-rule"></div>
-
-              <div class="receipt-total">
-                <span>VERIFICARE</span>
-                <strong>0 LEI</strong>
-              </div>
-
-              <div class="receipt-barcode" aria-hidden="true"></div>
-            </div>
-
-            <svg class="official-stamp" viewBox="0 0 200 200" aria-hidden="true">
-              <defs>
-                <path id="stamp-circle" d="M100 100 m-74 0 a74 74 0 1 1 148 0 a74 74 0 1 1 -148 0"/>
-              </defs>
-              <circle cx="100" cy="100" r="94" fill="rgba(255,254,251,0.75)" stroke="currentColor" stroke-width="3.5"/>
-              <circle cx="100" cy="100" r="88" fill="none" stroke="currentColor" stroke-width="1.3"/>
-              <circle cx="100" cy="100" r="56" fill="none" stroke="currentColor" stroke-width="1.4"/>
-              <text font-family="IBM Plex Mono, monospace" font-size="11.5" font-weight="600" fill="currentColor" letter-spacing="1.4">
-                <textPath href="#stamp-circle" textLength="458" lengthAdjust="spacing">GHIȘEUL DE TRADUCERI · ACTE AUTO · DE · EN → RO · </textPath>
-              </text>
-              <text x="100" y="92" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" letter-spacing="2.2" fill="currentColor">VERIFICARE</text>
-              <text x="100" y="121" text-anchor="middle" font-family="Source Serif 4, Georgia, serif" font-size="25" font-weight="700" fill="currentColor">0 LEI</text>
-            </svg>
+        <div class="hero-foot-strip">
+          <div class="hero-foot-items">
+            <span>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+              Verificare gratuită (0 lei)
+            </span>
+            <span>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+              Traducători autorizați MJ
+            </span>
+            <span>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+              PDF + curier opțional
+            </span>
           </div>
+          <a class="hero-scroll" href="#tarife">Tarife orientative ↓</a>
         </div>
       </div>
     </section>
 
-    <!-- 2. Tarife orientative -->
+    <!-- 2. Registrul actelor auto -->
     <section id="tarife" class="section section-paper-alt">
       <div class="wrap">
         <div class="section-head">
@@ -118,171 +208,316 @@
         <div class="register-controls">
           <div class="lang-tabs" role="group" aria-label="Filtrează după limbă">
             <button type="button" class="lang-tab" data-filter="all" aria-pressed="true">Toate</button>
-            <button type="button" class="lang-tab" data-filter="de" aria-pressed="false">DE</button>
-            <button type="button" class="lang-tab" data-filter="en" aria-pressed="false">EN</button>
+            <button type="button" class="lang-tab" data-filter="de" aria-pressed="false">
+              <svg class="flag-sm" aria-hidden="true"><use href="#flag-de"/></svg>
+              DE
+            </button>
+            <button type="button" class="lang-tab" data-filter="en" aria-pressed="false">
+              <svg class="flag-sm" aria-hidden="true"><use href="#flag-uk"/></svg>
+              EN
+            </button>
           </div>
           <span id="register-count" class="register-count">7 acte auto</span>
         </div>
 
-        <div class="ledger-sheet">
-          <table class="ledger-table">
-            <caption class="sr-only">Tarife orientative de pornire pentru acte auto</caption>
-            <thead>
-              <tr>
-                <th scope="col">Act auto</th>
-                <th scope="col">Instituție</th>
-                <th scope="col" class="col-price">Tarif</th>
-              </tr>
-            </thead>
-            <tbody id="register-body">
-              <tr data-lang="de">
-                <td class="doc-title">Brief mic (Teil I)</td>
-                <td class="doc-inst">RAR, Taxe, Înmatriculări</td>
-                <td class="doc-price"><small>de la</small>45 lei</td>
-              </tr>
-              <tr data-lang="de">
-                <td class="doc-title">Brief mare (Teil II)</td>
-                <td class="doc-inst">RAR, Taxe, Înmatriculări</td>
-                <td class="doc-price"><small>de la</small>45 lei</td>
-              </tr>
-              <tr data-lang="de">
-                <td class="doc-title">Set Brief mic + Brief mare</td>
-                <td class="doc-inst">RAR &amp; Înmatriculări</td>
-                <td class="doc-price"><small>de la</small>85 lei</td>
-              </tr>
-              <tr data-lang="de">
-                <td class="doc-title">Contract / Factură (DE)</td>
-                <td class="doc-inst">Taxe &amp; Înmatriculări</td>
-                <td class="doc-price"><small>de la</small>45 lei</td>
-              </tr>
-              <tr data-lang="de en">
-                <td class="doc-title">Certificat conformitate (COC)</td>
-                <td class="doc-inst">RAR</td>
-                <td class="doc-price"><small>de la</small>80 lei</td>
-              </tr>
-              <tr data-lang="en">
-                <td class="doc-title">Certificat V5C (UK)</td>
-                <td class="doc-inst">RAR, Taxe, Înmatriculări</td>
-                <td class="doc-price"><small>de la</small>70 lei</td>
-              </tr>
-              <tr data-lang="en de">
-                <td class="doc-title">Factură / Export / Radiere</td>
-                <td class="doc-inst">Taxe &amp; Înmatriculări</td>
-                <td class="doc-price"><small>de la</small>40 lei</td>
-              </tr>
-            </tbody>
-          </table>
-          <div class="ledger-foot">
-            Tarife orientative („de la”) pentru 1 pagină standard (2.000 caractere).
+        <div class="ledger-wrap">
+          <div class="ledger-index" aria-label="Index rapid limbi">
+            <button type="button" class="index-tab" data-filter="de" aria-pressed="false">
+              <i class="stripe-de" aria-hidden="true"></i>
+              <span>DE</span>
+            </button>
+            <button type="button" class="index-tab" data-filter="en" aria-pressed="false">
+              <i class="stripe-en" aria-hidden="true"></i>
+              <span>EN</span>
+            </button>
+            <button type="button" class="index-tab" data-filter="all" aria-pressed="true">
+              <i class="stripe-all" aria-hidden="true"></i>
+              <span>ALL</span>
+            </button>
+          </div>
+
+          <div class="ledger-sheet">
+            <table class="ledger-table">
+              <caption class="sr-only">Tarife orientative de pornire pentru acte auto</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Act auto</th>
+                  <th scope="col">Instituție</th>
+                  <th scope="col" class="col-price">Tarif</th>
+                </tr>
+              </thead>
+              <tbody id="register-body">
+                <tr data-lang="de">
+                  <td class="doc-title">
+                    <span class="doc-name-row">
+                      <svg class="flag-sm" aria-hidden="true"><use href="#flag-de"/></svg>
+                      Brief mic (Teil I)
+                    </span>
+                  </td>
+                  <td class="doc-inst">RAR, Taxe, Înmatriculări</td>
+                  <td class="doc-price"><small>de la</small>45 lei</td>
+                </tr>
+                <tr data-lang="de">
+                  <td class="doc-title">
+                    <span class="doc-name-row">
+                      <svg class="flag-sm" aria-hidden="true"><use href="#flag-de"/></svg>
+                      Brief mare (Teil II)
+                    </span>
+                  </td>
+                  <td class="doc-inst">RAR, Taxe, Înmatriculări</td>
+                  <td class="doc-price"><small>de la</small>45 lei</td>
+                </tr>
+                <tr data-lang="de">
+                  <td class="doc-title">
+                    <span class="doc-name-row">
+                      <svg class="flag-sm" aria-hidden="true"><use href="#flag-de"/></svg>
+                      Set Brief mic + Brief mare
+                    </span>
+                  </td>
+                  <td class="doc-inst">RAR &amp; Înmatriculări</td>
+                  <td class="doc-price"><small>de la</small>85 lei</td>
+                </tr>
+                <tr data-lang="de">
+                  <td class="doc-title">
+                    <span class="doc-name-row">
+                      <svg class="flag-sm" aria-hidden="true"><use href="#flag-at"/></svg>
+                      Contract / Factură (DE / AT)
+                    </span>
+                  </td>
+                  <td class="doc-inst">Taxe &amp; Înmatriculări</td>
+                  <td class="doc-price"><small>de la</small>45 lei</td>
+                </tr>
+                <tr data-lang="de en">
+                  <td class="doc-title">
+                    <span class="doc-name-row">
+                      <svg class="flag-sm" aria-hidden="true"><use href="#flag-eu"/></svg>
+                      Certificat conformitate (COC)
+                    </span>
+                  </td>
+                  <td class="doc-inst">RAR</td>
+                  <td class="doc-price"><small>de la</small>80 lei</td>
+                </tr>
+                <tr data-lang="en">
+                  <td class="doc-title">
+                    <span class="doc-name-row">
+                      <svg class="flag-sm" aria-hidden="true"><use href="#flag-uk"/></svg>
+                      Certificat V5C (UK)
+                    </span>
+                  </td>
+                  <td class="doc-inst">RAR, Taxe, Înmatriculări</td>
+                  <td class="doc-price"><small>de la</small>70 lei</td>
+                </tr>
+                <tr data-lang="en de">
+                  <td class="doc-title">
+                    <span class="doc-name-row">
+                      <svg class="flag-sm" aria-hidden="true"><use href="#flag-eu"/></svg>
+                      Factură / Export / Radiere
+                    </span>
+                  </td>
+                  <td class="doc-inst">Taxe &amp; Înmatriculări</td>
+                  <td class="doc-price"><small>de la</small>40 lei</td>
+                </tr>
+              </tbody>
+            </table>
+            <div class="ledger-foot">
+              Tarife orientative („de la”) pentru 1 pagină standard (2.000 caractere).
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 3. Estimator rapid -->
-    <section id="fisa" class="section wrap">
-      <div class="fisa-card" aria-labelledby="fisa-card-title">
-        <div class="fisa-card-head">
-          <div>
-            <span class="kicker kicker-emerald">02 / ESTIMATOR RAPID</span>
-            <h2 id="fisa-card-title">Estimare rapidă pentru dosarul tău</h2>
-          </div>
-          <span class="fisa-verify-pill">Verificare: 0 lei</span>
+    <!-- 3. Limbile traduse (adaptat din sitefirma.ro/demo-traduceri-tarife/#limbi) -->
+    <section id="limbi" class="section wrap">
+      <div class="section-head">
+        <div>
+          <span class="kicker">02 / LIMBILE</span>
+          <h2>Fiecare limbă, <em>traducător autorizat.</em></h2>
         </div>
+        <p class="section-lead">Semnate și ștampilate de traducători autorizați de Ministerul Justiției.</p>
+      </div>
 
-        <div class="fisa-step">
-          <div class="fisa-step-title">
-            <span class="fisa-step-num">1</span>
-            <span>Limba</span>
-          </div>
-          <div class="chip-group" role="group" aria-label="Alege limba actelor">
-            <button type="button" class="chip-btn" data-fisa-lang="de" aria-pressed="true">Germană DE / AT</button>
-            <button type="button" class="chip-btn" data-fisa-lang="en" aria-pressed="false">Engleză UK / UE</button>
-          </div>
-        </div>
-
-        <div class="fisa-step">
-          <div class="fisa-step-title">
-            <span class="fisa-step-num">2</span>
-            <span>Bifează actele</span>
-          </div>
-          <div id="fisa-docs-list" class="doc-checklist"></div>
-        </div>
-
-        <div class="fisa-result">
-          <div>
-            <span class="fisa-price-label">Estimare orientativă</span>
-            <div id="fisa-total" class="fisa-price-value">de la 130 lei</div>
-            <p id="fisa-context" class="fisa-context-note">3 acte selectate (include pachet Brief mic + mare de la 85 lei).</p>
+      <div class="lang-cards">
+        <article class="lang-card">
+          <div class="lang-card-top">
+            <div class="flag-seal-wrap" aria-hidden="true">
+              <span class="flag-seal">
+                <svg><use href="#flag-de"/></svg>
+              </span>
+              <span class="flag-seal-mini">
+                <svg class="flag-sm"><use href="#flag-at"/></svg>
+              </span>
+            </div>
+            <div>
+              <h3>Germană</h3>
+              <span class="lang-region">Germania &amp; Austria · DE → RO</span>
+            </div>
           </div>
 
-          <a id="fisa-cta" class="btn btn-stamp" href="comanda.html?lang=de&amp;docs=teil1,teil2,kaufvertrag">
-            Deschide în formular ↗
-          </a>
-        </div>
+          <p class="lang-docs">Brief I &amp; II · Contract / Factură · COC · TÜV / §57a</p>
+
+          <div class="lang-card-foot">
+            <div class="lang-price">
+              <strong>de la 45 lei</strong>
+              <span>pe pagină</span>
+            </div>
+            <button type="button" class="btn btn-outline btn-sm" data-pick-lang="de">
+              Estimează DE ↓
+            </button>
+          </div>
+        </article>
+
+        <article class="lang-card">
+          <div class="lang-card-top">
+            <div class="flag-seal-wrap" aria-hidden="true">
+              <span class="flag-seal">
+                <svg><use href="#flag-uk"/></svg>
+              </span>
+              <span class="flag-seal-mini">
+                <svg class="flag-sm"><use href="#flag-eu"/></svg>
+              </span>
+            </div>
+            <div>
+              <h3>Engleză</h3>
+              <span class="lang-region">UK, Irlanda &amp; Licitații UE · EN → RO</span>
+            </div>
+          </div>
+
+          <p class="lang-docs">Certificat V5C · Facturi licitații · COC · Export / Radiere</p>
+
+          <div class="lang-card-foot">
+            <div class="lang-price">
+              <strong>de la 40 lei</strong>
+              <span>pe pagină</span>
+            </div>
+            <button type="button" class="btn btn-outline btn-sm" data-pick-lang="en">
+              Estimează EN ↓
+            </button>
+          </div>
+        </article>
       </div>
     </section>
 
-    <!-- 4. Cum merge + slim B2B strip -->
-    <section id="cum" class="section section-paper-alt">
+    <!-- 4. Estimator rapid -->
+    <section id="fisa" class="section section-paper-alt">
       <div class="wrap">
-        <div class="section-head">
-          <div>
-            <span class="kicker">03 / CUM MERGE</span>
-            <h2>Trei pași, <em>de la distanță.</em></h2>
+        <div class="fisa-card" aria-labelledby="fisa-card-title">
+          <div class="fisa-card-head">
+            <div>
+              <span class="kicker kicker-emerald">03 / ESTIMATOR RAPID</span>
+              <h2 id="fisa-card-title">Estimare rapidă pentru dosarul tău</h2>
+            </div>
+            <span class="fisa-verify-pill">Verificare: 0 lei</span>
           </div>
-        </div>
 
-        <div class="steps-grid">
-          <article class="step-card">
-            <span class="step-num">01 · POZE SAU PDF</span>
-            <h3>Trimiți pozele</h3>
-            <p>Poze clare sau PDF. Nu ai nevoie de originale pentru ofertă.</p>
-          </article>
+          <div class="fisa-step">
+            <div class="fisa-step-title">
+              <span class="fisa-step-num">1</span>
+              <span>Limba</span>
+            </div>
+            <div class="chip-group" role="group" aria-label="Alege limba actelor">
+              <button type="button" class="chip-btn" data-fisa-lang="de" aria-pressed="true">
+                <span class="flag-pair" aria-hidden="true">
+                  <svg class="flag-sm"><use href="#flag-de"/></svg>
+                  <svg class="flag-sm"><use href="#flag-at"/></svg>
+                </span>
+                Germană DE / AT
+              </button>
+              <button type="button" class="chip-btn" data-fisa-lang="en" aria-pressed="false">
+                <span class="flag-pair" aria-hidden="true">
+                  <svg class="flag-sm"><use href="#flag-uk"/></svg>
+                  <svg class="flag-sm"><use href="#flag-eu"/></svg>
+                </span>
+                Engleză UK / UE
+              </button>
+            </div>
+          </div>
 
-          <article class="step-card">
-            <span class="step-num">02 · GRATUIT (0 LEI)</span>
-            <h3>Primești oferta</h3>
-            <p>Verificăm gratuit și confirmăm prețul exact și termenul.</p>
-          </article>
+          <div class="fisa-step">
+            <div class="fisa-step-title">
+              <span class="fisa-step-num">2</span>
+              <span>Bifează actele</span>
+            </div>
+            <div id="fisa-docs-list" class="doc-checklist"></div>
+          </div>
 
-          <article class="step-card">
-            <span class="step-num">03 · DUPĂ CONFIRMARE</span>
-            <h3>Primești traducerea</h3>
-            <p>Traducere autorizată MJ, digital (PDF) și opțional curier.</p>
-          </article>
-        </div>
+          <div class="fisa-result">
+            <div class="fisa-result-info">
+              <div class="price-stamp">
+                <span class="fisa-price-label">Estimare orientativă</span>
+                <div id="fisa-total" class="fisa-price-value">de la 130 lei</div>
+              </div>
+              <p id="fisa-context" class="fisa-context-note">3 acte selectate (include pachet Brief mic + mare de la 85 lei).</p>
+            </div>
 
-        <div class="b2b-strip">
-          <p><strong>Parcuri auto &amp; importatori?</strong> Volum recurent, termene predictibile și facturare centralizată.</p>
-          <a class="btn btn-outline btn-sm" href="comanda.html">Colaborare B2B ↗</a>
+            <a id="fisa-cta" class="btn btn-stamp" href="comanda.html?lang=de&amp;docs=teil1,teil2,kaufvertrag">
+              Deschide în formular ↗
+            </a>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- 5. Întrebări scurte -->
-    <section id="intrebari" class="section wrap">
-      <div class="faq-wrap">
-        <span class="kicker">04 / ÎNTREBĂRI FRECVENTE</span>
-        <h2>Pe scurt</h2>
+    <!-- 5. Cum merge + slim B2B strip -->
+    <section id="cum" class="section wrap">
+      <div class="section-head">
+        <div>
+          <span class="kicker">04 / CUM MERGE</span>
+          <h2>Trei pași, <em>de la distanță.</em></h2>
+        </div>
+      </div>
 
-        <div class="faq-list">
-          <details open>
-            <summary>De ce scrie „de la” la tarife? <span class="faq-plus" aria-hidden="true">+</span></summary>
-            <p>Tariful „de la” acoperă o pagină standard (2.000 caractere). Prețul exact îl confirmăm gratuit după poze, înainte să începem.</p>
-          </details>
-          <details>
-            <summary>Ajunge PDF-ul sau am nevoie de exemplar fizic? <span class="faq-plus" aria-hidden="true">+</span></summary>
-            <p>Depinde de instituție. Livrăm digital (PDF) și, la nevoie, trimitem exemplarele fizice prin curier.</p>
-          </details>
-          <details>
-            <summary>Traducerea este autorizată? Dar legalizarea? <span class="faq-plus" aria-hidden="true">+</span></summary>
-            <p>Da, traducerile sunt făcute de traducători autorizați MJ. Dacă instituția cere și legalizare notarială, taxa notarială se comunică separat.</p>
-          </details>
-          <details>
-            <summary>Trebuie să trimit actele originale? <span class="faq-plus" aria-hidden="true">+</span></summary>
-            <p>Nu. Pentru ofertă și traducere sunt suficiente fotografiile clare sau fișierele PDF.</p>
-          </details>
+      <div class="steps-grid">
+        <article class="step-card">
+          <span class="step-num">01 · POZE SAU PDF</span>
+          <h3>Trimiți pozele</h3>
+          <p>Poze clare sau PDF. Nu ai nevoie de originale pentru ofertă.</p>
+        </article>
+
+        <article class="step-card">
+          <span class="step-num">02 · GRATUIT (0 LEI)</span>
+          <h3>Primești oferta</h3>
+          <p>Verificăm gratuit și confirmăm prețul exact și termenul.</p>
+        </article>
+
+        <article class="step-card">
+          <span class="step-num">03 · DUPĂ CONFIRMARE</span>
+          <h3>Primești traducerea</h3>
+          <p>Traducere autorizată MJ, digital (PDF) și opțional curier.</p>
+        </article>
+      </div>
+
+      <div class="b2b-strip">
+        <p><strong>Parcuri auto &amp; importatori?</strong> Volum recurent, termene predictibile și facturare centralizată.</p>
+        <a class="btn btn-outline btn-sm" href="comanda.html">Colaborare B2B ↗</a>
+      </div>
+    </section>
+
+    <!-- 6. Întrebări scurte -->
+    <section id="intrebari" class="section section-paper-alt">
+      <div class="wrap">
+        <div class="faq-wrap">
+          <span class="kicker">05 / ÎNTREBĂRI FRECVENTE</span>
+          <h2>Pe scurt</h2>
+
+          <div class="faq-list">
+            <details open>
+              <summary>De ce scrie „de la” la tarife? <span class="faq-plus" aria-hidden="true">+</span></summary>
+              <p>Tariful „de la” acoperă o pagină standard (2.000 caractere). Prețul exact îl confirmăm gratuit după poze, înainte să începem.</p>
+            </details>
+            <details>
+              <summary>Ajunge PDF-ul sau am nevoie de exemplar fizic? <span class="faq-plus" aria-hidden="true">+</span></summary>
+              <p>Depinde de instituție. Livrăm digital (PDF) și, la nevoie, trimitem exemplarele fizice prin curier.</p>
+            </details>
+            <details>
+              <summary>Traducerea este autorizată? Dar legalizarea? <span class="faq-plus" aria-hidden="true">+</span></summary>
+              <p>Da, traducerile sunt făcute de traducători autorizați MJ. Dacă instituția cere și legalizare notarială, taxa notarială se comunică separat.</p>
+            </details>
+            <details>
+              <summary>Trebuie să trimit actele originale? <span class="faq-plus" aria-hidden="true">+</span></summary>
+              <p>Nu. Pentru ofertă și traducere sunt suficiente fotografiile clare sau fișierele PDF.</p>
+            </details>
+          </div>
         </div>
       </div>
     </section>
@@ -293,6 +528,7 @@
       <span>© 2026 Ghișeul de Traduceri · v2</span>
       <div class="footer-links">
         <a href="#tarife">Tarife</a>
+        <a href="#limbi">Limbi</a>
         <a href="comanda.html">Formular</a>
         <a href="https://anpc.ro/" target="_blank" rel="noopener noreferrer">ANPC ↗</a>
         <button id="about-open" type="button">Despre v2</button>
@@ -306,7 +542,7 @@
       <button id="about-close" type="button" aria-label="Închide fereastra">×</button>
     </div>
     <h2 id="about-title">Ghișeul de Traduceri · v2</h2>
-    <p>Variantă simplificată și aerisită, cu tarife orientative „de la”, estimator rapid și formular în mod previzualizare (originalul din <code>dist/</code> rămâne neatins).</p>
+    <p>Variantă editorială cu hero full-height, steaguri stilizate, tarife orientative „de la”, secțiune dedicată de limbi și estimator conectat la <code>comanda.html</code> (originalul din <code>dist/</code> rămâne neatins).</p>
   </dialog>
 </body>
 </html>
