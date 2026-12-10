@@ -1,41 +1,31 @@
 'use strict';
 
-// Strict allowlist dictionaries for safe URL parameter parsing (no arbitrary DOM injection)
+// Strict allowlist dictionaries for safe URL parameter parsing
 const LANGS = new Map([
   ['de', 'Germană (DE / AT → RO)'],
-  ['en', 'Engleză (UK / IE / Licitații UE → RO)']
-]);
-
-const DESTS = new Map([
-  ['rar', 'RAR'],
-  ['ditl', 'Taxe locale (DITL)'],
-  ['drpciv', 'Înmatriculări (DRPCIV)'],
-  ['all', 'Tot dosarul / Necesită ghidare']
+  ['en', 'Engleză (UK / Licitații UE → RO)']
 ]);
 
 const DOCS = new Map([
   ['teil1', { label: 'Brief mic (Teil I)', price: 45 }],
   ['teil2', { label: 'Brief mare (Teil II)', price: 45 }],
   ['kaufvertrag', { label: 'Contract / Factură (DE)', price: 45 }],
-  ['coc_de', { label: 'Certificat de conformitate (COC)', price: 80 }],
-  ['tuv', { label: 'Inspecție tehnică (TÜV / §57a)', price: 45 }],
+  ['coc_de', { label: 'Certificat conformitate (COC)', price: 80 }],
   ['export_de', { label: 'Export / Radiere (DE)', price: 40 }],
-  ['v5c', { label: 'Certificat de înmatriculare V5C (UK)', price: 70 }],
+  ['v5c', { label: 'Certificat V5C (UK)', price: 70 }],
   ['invoice_en', { label: 'Factură achiziție / licitație (EN)', price: 40 }],
-  ['coc_en', { label: 'Certificat de conformitate (COC)', price: 80 }],
+  ['coc_en', { label: 'Certificat conformitate (COC)', price: 80 }],
   ['export_en', { label: 'Certificat export / radiere (EN)', price: 40 }]
 ]);
 
 function readPreselectedDossier() {
   const params = new URLSearchParams(window.location.search);
   const langCode = params.get('lang');
-  const destCode = params.get('dest');
   const rawDocs = params.get('docs');
 
   const langLabel = langCode ? LANGS.get(langCode) : null;
-  const destLabel = destCode ? DESTS.get(destCode) : null;
-
   const validDocCodes = [];
+
   if (rawDocs) {
     const seen = new Set();
     rawDocs.split(',').forEach(part => {
@@ -47,9 +37,7 @@ function readPreselectedDossier() {
     });
   }
 
-  if (!langLabel && !destLabel && !validDocCodes.length) {
-    return null;
-  }
+  if (!langLabel && !validDocCodes.length) return null;
 
   let total = validDocCodes.reduce((sum, code) => sum + DOCS.get(code).price, 0);
   if (validDocCodes.includes('teil1') && validDocCodes.includes('teil2')) {
@@ -58,7 +46,6 @@ function readPreselectedDossier() {
 
   return {
     langLabel,
-    destLabel,
     docLabels: validDocCodes.map(code => DOCS.get(code).label),
     total
   };
@@ -70,13 +57,12 @@ const preselected = readPreselectedDossier();
 
 if (preselected && preselectedContainer) {
   const title = document.createElement('strong');
-  title.textContent = 'Selecție preluată din Fișa dosarului';
+  title.textContent = 'Selecție preluată din estimator';
 
   const parts = [];
   if (preselected.langLabel) parts.push(`Limbă: ${preselected.langLabel}`);
-  if (preselected.destLabel) parts.push(`Instituție: ${preselected.destLabel}`);
   if (preselected.docLabels.length) {
-    parts.push(`Acte bifate: ${preselected.docLabels.join(', ')}`);
+    parts.push(`Acte: ${preselected.docLabels.join(', ')}`);
     parts.push(`Estimare orientativă: de la ${preselected.total} lei`);
   }
 
