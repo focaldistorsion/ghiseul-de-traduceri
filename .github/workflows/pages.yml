@@ -19,8 +19,13 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/configure-pages@v5
+      - name: Pregătește fișierele pentru Pages
+        run: |
+          mkdir -p _site/v2
+          cp -a dist/. _site/
+          cp -a v2/. _site/v2/
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: dist
+          path: _site
       - id: deployment
         uses: actions/deploy-pages@v4
