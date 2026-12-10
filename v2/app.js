@@ -239,6 +239,12 @@ if (fisaDocsList) {
 }
 
 // B2B page volume & language selector pills
+function setPressedPill(selector, attrName, value) {
+  document.querySelectorAll(selector).forEach(pill => {
+    pill.setAttribute('aria-pressed', String(pill.dataset[attrName] === value));
+  });
+}
+
 function wireExclusivePills(selector) {
   const pills = [...document.querySelectorAll(selector)];
   pills.forEach(pill => {
@@ -252,3 +258,85 @@ function wireExclusivePills(selector) {
 
 wireExclusivePills('[data-b2b-volume]');
 wireExclusivePills('[data-b2b-lang]');
+
+// B2B monthly volume calculator (#calculator-b2b)
+const B2B_RATES = {
+  de: { standard: 130, tier5: 115, tier10: 105, tier35: 95 },
+  en: { standard: 110, tier5: 95, tier10: 85, tier35: 78 },
+  both: { standard: 120, tier5: 105, tier10: 95, tier35: 86 }
+};
+
+const calcCountButtons = [...document.querySelectorAll('[data-calc-count]')];
+const calcMixButtons = [...document.querySelectorAll('[data-calc-mix]')];
+const calcTierBadge = document.querySelector('#b2b-calc-tier');
+const calcTotalEl = document.querySelector('#b2b-calc-total');
+const calcNoteEl = document.querySelector('#b2b-calc-note');
+const calcCtaBtn = document.querySelector('#b2b-calc-cta');
+const b2bColabSection = document.querySelector('#colaborare');
+
+const b2bCalcState = {
+  count: 10,
+  mix: 'both'
+};
+
+function formatLei(amount) {
+  return String(amount).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+}
+
+function updateB2BCalc() {
+  if (!calcTotalEl) return;
+  const rates = B2B_RATES[b2bCalcState.mix];
+  const unitRate =
+    b2bCalcState.count < 10
+      ? rates.tier5
+      : b2bCalcState.count < 25
+        ? rates.tier10
+        : rates.tier35;
+
+  const monthlyTotal = b2bCalcState.count * unitRate;
+  const monthlySavings = b2bCalcState.count * (rates.standard - unitRate);
+
+  if (calcTierBadge) {
+    calcTierBadge.textContent = `de la ${unitRate} lei / dosar`;
+  }
+  calcTotalEl.textContent = `de la ${formatLei(monthlyTotal)} lei / lună`;
+  if (calcNoteEl) {
+    calcNoteEl.textContent = `${b2bCalcState.count} dosare × de la ${unitRate} lei · economie orientativă ~${formatLei(monthlySavings)} lei/lună față de tariful standard.`;
+  }
+}
+
+calcCountButtons.forEach(btn => {
+  btn.addEventListener('click', () => {
+    const val = Number(btn.dataset.calcCount);
+    if (!val) return;
+    b2bCalcState.count = val;
+    calcCountButtons.forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+    updateB2BCalc();
+  });
+});
+
+calcMixButtons.forEach(btn => {
+  btn.addEventListener('click', () => {
+    const mix = btn.dataset.calcMix;
+    if (!mix || !B2B_RATES[mix]) return;
+    b2bCalcState.mix = mix;
+    calcMixButtons.forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+    updateB2BCalc();
+  });
+});
+
+if (calcCtaBtn) {
+  calcCtaBtn.addEventListener('click', () => {
+    const volumeBucket =
+      b2bCalcState.count < 10 ? '5-10' : b2bCalcState.count < 25 ? '10-25' : '25+';
+    setPressedPill('[data-b2b-volume]', 'b2bVolume', volumeBucket);
+    setPressedPill('[data-b2b-lang]', 'b2bLang', b2bCalcState.mix);
+    if (b2bColabSection) {
+      b2bColabSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  });
+}
+
+if (calcTotalEl) {
+  updateB2BCalc();
+}

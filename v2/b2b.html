@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0e2024">
-  <meta name="description" content="Traduceri auto B2B pentru parcuri auto, dealeri și importatori. Tarife orientative de volum, prioritate pe lot și facturare centralizată.">
+  <meta name="description" content="Traduceri auto B2B pentru parcuri auto, dealeri și importatori. Calculator de volum, dosare de licitații UE, facturare cu borderou VIN și termene dedicate.">
   <title>Parteneri B2B — Ghișeul de Traduceri (v2)</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230e2024'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='36' font-weight='700' fill='%23ffffff' text-anchor='middle'%3Eg%3Ctspan fill='%2366d29c'%3E.%3C/tspan%3E%3C/text%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -73,7 +73,8 @@
       <nav id="main-nav" class="main-nav" aria-label="Navigare B2B">
         <a href="index.html">Acasă</a>
         <a href="#pachete">Tarife volum</a>
-        <a href="#flux">Flux B2B</a>
+        <a href="#dosare-b2b">Dosare B2B</a>
+        <a href="#flux">Flux</a>
         <a href="#colaborare">Parteneriat</a>
       </nav>
 
@@ -100,7 +101,7 @@
 
             <div class="hero-actions">
               <a class="btn btn-primary" href="#colaborare">Solicită parteneriat ↗</a>
-              <a class="text-link" href="#pachete">Vezi tarifele de volum ↓</a>
+              <a class="text-link" href="#pachete">Tarife &amp; calculator volum ↓</a>
             </div>
 
             <div class="hero-flags" aria-label="Limbi acoperite pentru parteneri">
@@ -135,7 +136,7 @@
                 </div>
 
                 <div class="b2b-dossier-row"><span>FLUX</span><strong>Canal direct, fără formulare repetate</strong></div>
-                <div class="b2b-dossier-row"><span>FACTURARE</span><strong>Lunar sau pe lot</strong></div>
+                <div class="b2b-dossier-row"><span>FACTURARE</span><strong>Lunar sau pe lot (borderou VIN)</strong></div>
                 <div class="b2b-dossier-row"><span>LIVRARE</span><strong>PDF + curier centralizat</strong></div>
                 <div class="b2b-dossier-total">
                   <span>VERIFICARE LOT</span>
@@ -173,11 +174,11 @@
             </span>
             <span>
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
-              Facturare centralizată
+              Facturare pe serie VIN
             </span>
             <span>
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
-              Traducători autorizați MJ
+              Fără abonament fix
             </span>
           </div>
           <a class="hero-scroll" href="#pachete">Tarife volum ↓</a>
@@ -185,7 +186,7 @@
       </div>
     </section>
 
-    <!-- 2. Tarife orientative pe volum -->
+    <!-- 2. Tarife orientative pe volum + Calculator lunar B2B -->
     <section id="pachete" class="section section-paper-alt">
       <div class="wrap">
         <div class="section-head">
@@ -262,125 +263,292 @@
             Tarife orientative („de la”) pentru colaborări B2B recurente. Condițiile exacte și facturarea se stabilesc înainte de începerea colaborării.
           </div>
         </div>
+
+        <!-- Calculator lunar de volum B2B -->
+        <div id="calculator-b2b" class="fisa-card b2b-calc-card" aria-labelledby="b2b-calc-title">
+          <div class="fisa-card-head">
+            <div>
+              <span class="kicker kicker-emerald">02 / CALCULATOR VOLUM B2B</span>
+              <h2 id="b2b-calc-title">Estimează bugetul lunar pe flotă</h2>
+            </div>
+            <span id="b2b-calc-tier" class="fisa-verify-pill">de la 95 lei / dosar</span>
+          </div>
+
+          <div class="fisa-step">
+            <div class="fisa-step-title">
+              <span class="fisa-step-num">1</span>
+              <span>Câte mașini intră pe lună</span>
+            </div>
+            <div class="chip-group" role="group" aria-label="Număr estimat de mașini pe lună">
+              <button type="button" class="chip-btn" data-calc-count="5" aria-pressed="false">5 mașini</button>
+              <button type="button" class="chip-btn" data-calc-count="10" aria-pressed="true">10 mașini</button>
+              <button type="button" class="chip-btn" data-calc-count="20" aria-pressed="false">20 mașini</button>
+              <button type="button" class="chip-btn" data-calc-count="35" aria-pressed="false">35+ mașini</button>
+            </div>
+          </div>
+
+          <div class="fisa-step">
+            <div class="fisa-step-title">
+              <span class="fisa-step-num">2</span>
+              <span>Tip dosare predominante</span>
+            </div>
+            <div class="chip-group" role="group" aria-label="Tip predominant de dosare">
+              <button type="button" class="chip-btn" data-calc-mix="de" aria-pressed="false">
+                <span class="flag-pair" aria-hidden="true">
+                  <svg class="flag-sm"><use href="#flag-de"/></svg>
+                  <svg class="flag-sm"><use href="#flag-at"/></svg>
+                </span>
+                DE / AT
+              </button>
+              <button type="button" class="chip-btn" data-calc-mix="en" aria-pressed="false">
+                <span class="flag-pair" aria-hidden="true">
+                  <svg class="flag-sm"><use href="#flag-uk"/></svg>
+                  <svg class="flag-sm"><use href="#flag-eu"/></svg>
+                </span>
+                UK / Licitații UE
+              </button>
+              <button type="button" class="chip-btn" data-calc-mix="both" aria-pressed="true">
+                <span class="flag-pair" aria-hidden="true">
+                  <svg class="flag-sm"><use href="#flag-de"/></svg>
+                  <svg class="flag-sm"><use href="#flag-uk"/></svg>
+                </span>
+                Mix DE + EN
+              </button>
+            </div>
+          </div>
+
+          <div class="fisa-result">
+            <div class="fisa-result-info">
+              <div class="price-stamp">
+                <span class="fisa-price-label">Estimare orientativă lunară</span>
+                <div id="b2b-calc-total" class="fisa-price-value">de la 950 lei / lună</div>
+              </div>
+              <p id="b2b-calc-note" class="fisa-context-note">
+                10 dosare × de la 95 lei · economie orientativă ~250 lei/lună față de tariful standard.
+              </p>
+            </div>
+
+            <button id="b2b-calc-cta" type="button" class="btn btn-stamp">
+              Configurează parteneriatul ↓
+            </button>
+          </div>
+        </div>
       </div>
     </section>
 
-    <!-- 3. Fluxul de lucru B2B -->
-    <section id="flux" class="section wrap">
+    <!-- 3. Dosare B2B procesate frecvent -->
+    <section id="dosare-b2b" class="section wrap">
       <div class="section-head">
         <div>
-          <span class="kicker">02 / FLUX DE LUCRU</span>
-          <h2>Simplu pentru <em>echipa ta.</em></h2>
+          <span class="kicker">03 / DOSARE PROCESATE FRECVENT</span>
+          <h2>Acoperim fluxul real <em>al parcurilor auto.</em></h2>
         </div>
       </div>
 
-      <div class="steps-grid">
-        <article class="step-card">
-          <span class="step-num">01 · LOT DIGITAL</span>
-          <h3>Trimiteți pozele sau PDF-urile</h3>
-          <p>Pe un canal direct dedicat, fără drumuri și fără originale pentru traducere.</p>
+      <div class="b2b-cases-grid">
+        <article class="b2b-case-card">
+          <div class="b2b-case-head">
+            <svg class="flag-sm" aria-hidden="true"><use href="#flag-eu"/></svg>
+            <h3>Licitații auto UE</h3>
+          </div>
+          <p>Facturi și documente de pe platforme europene (Auto1, Openlane, BCA, Copart), CMR și certificate de export.</p>
         </article>
 
-        <article class="step-card">
-          <span class="step-num">02 · PRIORITATE</span>
-          <h3>Termene clare pe lot</h3>
-          <p>Verificare gratuită inclusă și execuție predictibilă cu traducători autorizați MJ.</p>
+        <article class="b2b-case-card">
+          <div class="b2b-case-head">
+            <span class="flag-pair" aria-hidden="true">
+              <svg class="flag-sm"><use href="#flag-de"/></svg>
+              <svg class="flag-sm"><use href="#flag-at"/></svg>
+            </span>
+            <h3>Parcuri auto DE / AT</h3>
+          </div>
+          <p>Seturi complete <em>Brief I &amp; II</em>, <em>Kaufvertrag / Rechnung</em> și inspecții tehnice <em>TÜV / §57a</em>.</p>
         </article>
 
-        <article class="step-card">
-          <span class="step-num">03 · CENTRALIZAT</span>
-          <h3>Livrare &amp; factură unică</h3>
-          <p>PDF-uri imediat ce sunt gata, originalele prin curier și facturare lunară sau pe lot.</p>
+        <article class="b2b-case-card">
+          <div class="b2b-case-head">
+            <svg class="flag-sm" aria-hidden="true"><use href="#flag-uk"/></svg>
+            <h3>Import UK &amp; Irlanda</h3>
+          </div>
+          <p>Certificate de înmatriculare <em>V5C</em>, facturi de achiziție și documente de radiere sau export.</p>
+        </article>
+
+        <article class="b2b-case-card">
+          <div class="b2b-case-head">
+            <span class="flag-pair" aria-hidden="true">
+              <svg class="flag-sm"><use href="#flag-de"/></svg>
+              <svg class="flag-sm"><use href="#flag-uk"/></svg>
+            </span>
+            <h3>RAR &amp; Dosare leasing</h3>
+          </div>
+          <p>Certificate de conformitate (<em>COC</em>), fișe tehnice și documente solicitate de societățile de finanțare.</p>
         </article>
       </div>
     </section>
 
-    <!-- 4. Formular solicitare parteneriat (previzualizare) -->
-    <section id="colaborare" class="section section-paper-alt">
+    <!-- 4. Fluxul de lucru B2B + Standard operațional -->
+    <section id="flux" class="section section-paper-alt">
       <div class="wrap">
-        <div class="b2b-form-card">
-          <div class="fisa-card-head">
-            <div>
-              <span class="kicker kicker-emerald">03 / SOLICITĂ PARTENERIAT</span>
-              <h2>Stabilim fluxul potrivit volumului tău.</h2>
+        <div class="section-head">
+          <div>
+            <span class="kicker">04 / FLUX DE LUCRU</span>
+            <h2>Simplu pentru <em>echipa ta.</em></h2>
+          </div>
+        </div>
+
+        <div class="steps-grid">
+          <article class="step-card">
+            <span class="step-num">01 · LOT DIGITAL</span>
+            <h3>Trimiteți pozele sau PDF-urile</h3>
+            <p>Pe un canal direct dedicat, fără drumuri și fără originale pentru traducere.</p>
+          </article>
+
+          <article class="step-card">
+            <span class="step-num">02 · PRIORITATE</span>
+            <h3>Termene clare pe lot</h3>
+            <p>Verificare gratuită inclusă și execuție predictibilă cu traducători autorizați MJ.</p>
+          </article>
+
+          <article class="step-card">
+            <span class="step-num">03 · CENTRALIZAT</span>
+            <h3>Livrare &amp; factură unică</h3>
+            <p>PDF-uri imediat ce sunt gata, originalele prin curier și facturare lunară sau pe lot.</p>
+          </article>
+        </div>
+
+        <div class="b2b-ops-box">
+          <span class="kicker kicker-emerald">STANDARD OPERAȚIONAL B2B</span>
+          <div class="b2b-ops-grid">
+            <div class="b2b-op">
+              <strong>Facturare cu borderou pe serie VIN / mașină</strong>
+              <p>Desfășurător clar pe fiecare vehicul pentru contabilitatea parcului auto.</p>
             </div>
-            <span class="fisa-verify-pill">Colaborare B2B</span>
+            <div class="b2b-op">
+              <strong>Verificare lot (0 lei)</strong>
+              <p>Semnalăm din start paginile lipsă, neclare sau actele care nu necesită traducere.</p>
+            </div>
+            <div class="b2b-op">
+              <strong>Livrare duală (PDF + curier grupat)</strong>
+              <p>PDF-uri pe măsură ce sunt gata, iar exemplarele fizice expediate centralizat.</p>
+            </div>
+            <div class="b2b-op">
+              <strong>Fără abonament obligatoriu</strong>
+              <p>Plătești strict dosarele traduse; legalizarea notarială este opțională și evidențiată separat.</p>
+            </div>
           </div>
+        </div>
+      </div>
+    </section>
 
-          <div class="form-notice" role="status">
-            <strong>Formular B2B în pregătire.</strong> Trimiterea nu este încă activă; datele nu sunt transmise pe server.
+    <!-- 5. Formular solicitare parteneriat (previzualizare) -->
+    <section id="colaborare" class="section wrap">
+      <div class="b2b-form-card">
+        <div class="fisa-card-head">
+          <div>
+            <span class="kicker kicker-emerald">05 / SOLICITĂ PARTENERIAT</span>
+            <h2>Stabilim fluxul potrivit volumului tău.</h2>
           </div>
+          <span class="fisa-verify-pill">Colaborare B2B</span>
+        </div>
 
-          <form id="b2b-form">
-            <fieldset>
-              <legend class="sr-only">Solicitare parteneriat B2B (previzualizare)</legend>
+        <div class="form-notice" role="status">
+          <strong>Formular B2B în pregătire.</strong> Trimiterea nu este încă activă; datele nu sunt transmise pe server.
+        </div>
 
-              <div class="fisa-step">
-                <div class="fisa-step-title">
-                  <span class="fisa-step-num">1</span>
-                  <span>Volum estimat / lună</span>
-                </div>
-                <div class="chip-group" role="group" aria-label="Volum estimat lunar">
-                  <button type="button" class="chip-btn" data-b2b-volume="5-10" aria-pressed="true">5–10 mașini</button>
-                  <button type="button" class="chip-btn" data-b2b-volume="10-25" aria-pressed="false">10–25 mașini</button>
-                  <button type="button" class="chip-btn" data-b2b-volume="25+" aria-pressed="false">25+ mașini</button>
-                </div>
+        <form id="b2b-form">
+          <fieldset>
+            <legend class="sr-only">Solicitare parteneriat B2B (previzualizare)</legend>
+
+            <div class="fisa-step">
+              <div class="fisa-step-title">
+                <span class="fisa-step-num">1</span>
+                <span>Volum estimat / lună</span>
               </div>
-
-              <div class="fisa-step">
-                <div class="fisa-step-title">
-                  <span class="fisa-step-num">2</span>
-                  <span>Limbi principale</span>
-                </div>
-                <div class="chip-group" role="group" aria-label="Limbi principale pentru parteneriat">
-                  <button type="button" class="chip-btn" data-b2b-lang="de" aria-pressed="false">
-                    <svg class="flag-sm" aria-hidden="true"><use href="#flag-de"/></svg>
-                    DE / AT
-                  </button>
-                  <button type="button" class="chip-btn" data-b2b-lang="en" aria-pressed="false">
-                    <svg class="flag-sm" aria-hidden="true"><use href="#flag-uk"/></svg>
-                    UK / UE
-                  </button>
-                  <button type="button" class="chip-btn" data-b2b-lang="both" aria-pressed="true">
-                    <span class="flag-pair" aria-hidden="true">
-                      <svg class="flag-sm"><use href="#flag-de"/></svg>
-                      <svg class="flag-sm"><use href="#flag-uk"/></svg>
-                    </span>
-                    Ambele (DE + EN)
-                  </button>
-                </div>
+              <div class="chip-group" role="group" aria-label="Volum estimat lunar">
+                <button type="button" class="chip-btn" data-b2b-volume="5-10" aria-pressed="false">5–10 mașini</button>
+                <button type="button" class="chip-btn" data-b2b-volume="10-25" aria-pressed="true">10–25 mașini</button>
+                <button type="button" class="chip-btn" data-b2b-volume="25+" aria-pressed="false">25+ mașini</button>
               </div>
+            </div>
 
-              <div class="form-grid" style="margin-top: 20px;">
-                <label>
-                  Firmă / Parc auto <span class="required">*</span>
-                  <input type="text" name="company" disabled autocomplete="organization" placeholder="Denumire firmă" maxlength="120" required>
-                </label>
-                <label>
-                  CUI <span class="optional">· opțional</span>
-                  <input type="text" name="cui" disabled placeholder="RO..." maxlength="20">
-                </label>
-                <label>
-                  Persoană de contact <span class="required">*</span>
-                  <input type="text" name="contact_name" disabled autocomplete="name" placeholder="Nume complet" maxlength="120" required>
-                </label>
-                <label>
-                  Email firmă <span class="required">*</span>
-                  <input type="email" name="email" disabled autocomplete="email" placeholder="office@firma.ro" maxlength="254" required>
-                </label>
-                <label class="full">
-                  Telefon <span class="required">*</span>
-                  <input type="tel" name="phone" disabled autocomplete="tel" placeholder="07xx xxx xxx" maxlength="30" required>
-                </label>
-                <label class="full">
-                  Observații <span class="optional">· opțional</span>
-                  <textarea name="notes" rows="3" maxlength="2000" disabled placeholder="Ex: termen dorit, tipuri uzuale de acte, localitate livrare."></textarea>
-                </label>
+            <div class="fisa-step">
+              <div class="fisa-step-title">
+                <span class="fisa-step-num">2</span>
+                <span>Limbi principale</span>
               </div>
+              <div class="chip-group" role="group" aria-label="Limbi principale pentru parteneriat">
+                <button type="button" class="chip-btn" data-b2b-lang="de" aria-pressed="false">
+                  <svg class="flag-sm" aria-hidden="true"><use href="#flag-de"/></svg>
+                  DE / AT
+                </button>
+                <button type="button" class="chip-btn" data-b2b-lang="en" aria-pressed="false">
+                  <svg class="flag-sm" aria-hidden="true"><use href="#flag-uk"/></svg>
+                  UK / UE
+                </button>
+                <button type="button" class="chip-btn" data-b2b-lang="both" aria-pressed="true">
+                  <span class="flag-pair" aria-hidden="true">
+                    <svg class="flag-sm"><use href="#flag-de"/></svg>
+                    <svg class="flag-sm"><use href="#flag-uk"/></svg>
+                  </span>
+                  Ambele (DE + EN)
+                </button>
+              </div>
+            </div>
 
-              <button type="submit" class="btn btn-primary order-submit" disabled>Trimite solicitarea B2B ↗</button>
-            </fieldset>
-          </form>
+            <div class="form-grid" style="margin-top: 20px;">
+              <label>
+                Firmă / Parc auto <span class="required">*</span>
+                <input type="text" name="company" disabled autocomplete="organization" placeholder="Denumire firmă" maxlength="120" required>
+              </label>
+              <label>
+                CUI <span class="optional">· opțional</span>
+                <input type="text" name="cui" disabled placeholder="RO..." maxlength="20">
+              </label>
+              <label>
+                Persoană de contact <span class="required">*</span>
+                <input type="text" name="contact_name" disabled autocomplete="name" placeholder="Nume complet" maxlength="120" required>
+              </label>
+              <label>
+                Email firmă <span class="required">*</span>
+                <input type="email" name="email" disabled autocomplete="email" placeholder="office@firma.ro" maxlength="254" required>
+              </label>
+              <label class="full">
+                Telefon <span class="required">*</span>
+                <input type="tel" name="phone" disabled autocomplete="tel" placeholder="07xx xxx xxx" maxlength="30" required>
+              </label>
+              <label class="full">
+                Observații <span class="optional">· opțional</span>
+                <textarea name="notes" rows="3" maxlength="2000" disabled placeholder="Ex: termen dorit, tipuri uzuale de acte, localitate livrare."></textarea>
+              </label>
+            </div>
+
+            <button type="submit" class="btn btn-primary order-submit" disabled>Trimite solicitarea B2B ↗</button>
+          </fieldset>
+        </form>
+      </div>
+    </section>
+
+    <!-- 6. Mini-FAQ B2B -->
+    <section class="section section-paper-alt">
+      <div class="wrap">
+        <div class="faq-wrap">
+          <span class="kicker">06 / ÎNTREBĂRI B2B</span>
+          <h2>Pe scurt pentru parteneri</h2>
+
+          <div class="faq-list">
+            <details open>
+              <summary>Cum apar dosarele pe factură pentru contabilitate? <span class="faq-plus" aria-hidden="true">+</span></summary>
+              <p>Factură centralizată (lunară sau pe lot) însoțită de un borderou detaliat pe fiecare vehicul și serie VIN.</p>
+            </details>
+            <details>
+              <summary>Cum trimitem mai multe mașini odată fără haos? <span class="faq-plus" aria-hidden="true">+</span></summary>
+              <p>Pe un canal dedicat stabilit la începutul colaborării, cu confirmare și termen clar pentru fiecare lot.</p>
+            </details>
+            <details>
+              <summary>Există un abonament lunar fix? <span class="faq-plus" aria-hidden="true">+</span></summary>
+              <p>Nu. Nu există taxă fixă; plătiți strict dosarele traduse, cu tarif orientativ de partener pe volum.</p>
+            </details>
+          </div>
         </div>
       </div>
     </section>

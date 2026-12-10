@@ -1263,6 +1263,72 @@ h2 em {
   margin-top: 4px;
 }
 
+.b2b-calc-card {
+  margin-top: 26px;
+}
+
+.b2b-cases-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.b2b-case-card {
+  background: var(--sheet);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-lg);
+  padding: 22px 24px;
+  box-shadow: var(--shadow-sheet);
+}
+
+.b2b-case-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.b2b-case-head h3 {
+  font-size: 21px;
+  line-height: 1.15;
+}
+
+.b2b-case-card p {
+  margin: 0;
+  font-size: 14px;
+  color: var(--ink-2);
+}
+
+.b2b-ops-box {
+  margin-top: 22px;
+  background: var(--sheet);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-lg);
+  padding: 22px 24px;
+}
+
+.b2b-ops-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px 28px;
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+
+.b2b-op strong {
+  display: block;
+  font-size: 14px;
+  color: var(--ink);
+  margin-bottom: 3px;
+}
+
+.b2b-op p {
+  margin: 0;
+  font-size: 13px;
+  color: var(--ink-2);
+}
+
 /* Short FAQ (#intrebari) */
 .faq-wrap {
   max-width: 840px;
@@ -1882,6 +1948,8 @@ dialog p {
   }
 
   .doc-checklist,
+  .b2b-cases-grid,
+  .b2b-ops-grid,
   .form-grid {
     grid-template-columns: 1fr;
   }
