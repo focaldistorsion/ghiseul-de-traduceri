@@ -1,0 +1,401 @@
+<!doctype html>
+<html lang="ro">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0e2024">
+  <meta name="description" content="Traduceri auto B2B pentru parcuri auto, dealeri și importatori. Tarife orientative de volum, prioritate pe lot și facturare centralizată.">
+  <title>Parteneri B2B — Ghișeul de Traduceri (v2)</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230e2024'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='36' font-weight='700' fill='%23ffffff' text-anchor='middle'%3Eg%3Ctspan fill='%2366d29c'%3E.%3C/tspan%3E%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <!-- Stylized archival SVG flag symbols -->
+  <svg class="svg-sprite" aria-hidden="true" focusable="false">
+    <symbol id="flag-de" viewBox="0 0 28 20">
+      <rect width="28" height="20" rx="2" fill="#c79a3b"/>
+      <rect width="28" height="13.34" fill="#86222f"/>
+      <rect width="28" height="6.67" fill="#1b2224"/>
+      <rect x="0.5" y="0.5" width="27" height="19" rx="1.5" fill="none" stroke="rgba(16,36,40,0.22)"/>
+    </symbol>
+    <symbol id="flag-at" viewBox="0 0 28 20">
+      <rect width="28" height="20" rx="2" fill="#86222f"/>
+      <rect y="6.67" width="28" height="6.66" fill="#f7f5ee"/>
+      <rect x="0.5" y="0.5" width="27" height="19" rx="1.5" fill="none" stroke="rgba(16,36,40,0.22)"/>
+    </symbol>
+    <symbol id="flag-uk" viewBox="0 0 28 20">
+      <clipPath id="uk-clip"><rect width="28" height="20" rx="2"/></clipPath>
+      <g clip-path="url(#uk-clip)">
+        <rect width="28" height="20" fill="#1c3554"/>
+        <path d="M0 0L28 20M28 0L0 20" stroke="#f7f5ee" stroke-width="4"/>
+        <path d="M0 0L28 20M28 0L0 20" stroke="#86222f" stroke-width="1.6"/>
+        <path d="M14 0V20M0 10H28" stroke="#f7f5ee" stroke-width="5.6"/>
+        <path d="M14 0V20M0 10H28" stroke="#86222f" stroke-width="3"/>
+      </g>
+      <rect x="0.5" y="0.5" width="27" height="19" rx="1.5" fill="none" stroke="rgba(16,36,40,0.22)"/>
+    </symbol>
+    <symbol id="flag-eu" viewBox="0 0 28 20">
+      <rect width="28" height="20" rx="2" fill="#1c3554"/>
+      <g fill="#c79a3b">
+        <circle cx="14" cy="4.2" r="1"/>
+        <circle cx="18.1" cy="5.9" r="1"/>
+        <circle cx="19.8" cy="10" r="1"/>
+        <circle cx="18.1" cy="14.1" r="1"/>
+        <circle cx="14" cy="15.8" r="1"/>
+        <circle cx="9.9" cy="14.1" r="1"/>
+        <circle cx="8.2" cy="10" r="1"/>
+        <circle cx="9.9" cy="5.9" r="1"/>
+      </g>
+      <rect x="0.5" y="0.5" width="27" height="19" rx="1.5" fill="none" stroke="rgba(16,36,40,0.22)"/>
+    </symbol>
+  </svg>
+
+  <a class="skip-link" href="#b2b-continut">Sari la conținut</a>
+
+  <div class="preview-bar">
+    PREVIZUALIZARE v2 · Pagină B2B. Tarife orientative („de la”), trimiterea solicitărilor se activează la lansare.
+  </div>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a href="index.html" class="brand" aria-label="Ghișeul de Traduceri, pagina principală">
+        <span class="brand-mark" aria-hidden="true">g<span>.</span></span>
+        <span class="brand-text">
+          <span>ghișeul de</span>
+          <strong>traduceri</strong>
+        </span>
+      </a>
+
+      <nav id="main-nav" class="main-nav" aria-label="Navigare B2B">
+        <a href="index.html">Acasă</a>
+        <a href="#pachete">Tarife volum</a>
+        <a href="#flux">Flux B2B</a>
+        <a href="#colaborare">Parteneriat</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="btn btn-outline btn-sm header-cta" href="#colaborare">Solicită parteneriat ↗</a>
+        <button id="menu-toggle" class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav">
+          Meniu
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="b2b-continut">
+    <!-- 1. Full-height B2B Hero -->
+    <section id="top" class="hero">
+      <div class="wrap hero-shell">
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <span class="kicker">GHIȘEU DEDICAT B2B · PARCURI AUTO, DEALERI &amp; IMPORTATORI</span>
+            <h1>Traduceri auto pentru flote, <em>fără blocaje.</em></h1>
+            <p class="hero-lead">
+              Flux direct cu traducători autorizați MJ pentru dosare recurente din Germania, Austria, UK și licitații UE.
+            </p>
+
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="#colaborare">Solicită parteneriat ↗</a>
+              <a class="text-link" href="#pachete">Vezi tarifele de volum ↓</a>
+            </div>
+
+            <div class="hero-flags" aria-label="Limbi acoperite pentru parteneri">
+              <span class="hero-flag-badge">
+                <span class="flag-pair" aria-hidden="true">
+                  <svg class="flag-sm"><use href="#flag-de"/></svg>
+                  <svg class="flag-sm"><use href="#flag-at"/></svg>
+                </span>
+                <span><strong>Germană</strong> · DE / AT</span>
+              </span>
+              <span class="hero-flag-badge">
+                <span class="flag-pair" aria-hidden="true">
+                  <svg class="flag-sm"><use href="#flag-uk"/></svg>
+                  <svg class="flag-sm"><use href="#flag-eu"/></svg>
+                </span>
+                <span><strong>Engleză</strong> · UK / Licitații UE</span>
+              </span>
+            </div>
+          </div>
+
+          <div class="hero-mat">
+            <div class="mat-meta">
+              <span>FIȘĂ PARTENER B2B</span>
+              <span>DE · AT · UK · UE</span>
+            </div>
+
+            <div class="receipt-stage">
+              <div class="b2b-dossier" aria-label="Specificații flux parteneriat B2B">
+                <div class="b2b-dossier-head">
+                  <span>CONT PARTENER</span>
+                  <strong>Ghișeu B2B</strong>
+                </div>
+
+                <div class="b2b-dossier-row"><span>FLUX</span><strong>Canal direct, fără formulare repetate</strong></div>
+                <div class="b2b-dossier-row"><span>FACTURARE</span><strong>Lunar sau pe lot</strong></div>
+                <div class="b2b-dossier-row"><span>LIVRARE</span><strong>PDF + curier centralizat</strong></div>
+                <div class="b2b-dossier-total">
+                  <span>VERIFICARE LOT</span>
+                  <strong>0 LEI</strong>
+                </div>
+              </div>
+
+              <svg class="official-stamp" viewBox="0 0 200 200" aria-hidden="true">
+                <defs>
+                  <path id="b2b-stamp-circle" d="M100 100 m-74 0 a74 74 0 1 1 148 0 a74 74 0 1 1 -148 0"/>
+                </defs>
+                <circle cx="100" cy="100" r="94" fill="rgba(255,254,251,0.85)" stroke="currentColor" stroke-width="3.5"/>
+                <circle cx="100" cy="100" r="88" fill="none" stroke="currentColor" stroke-width="1.3"/>
+                <circle cx="100" cy="100" r="56" fill="none" stroke="currentColor" stroke-width="1.4"/>
+                <text font-family="IBM Plex Mono, monospace" font-size="11.5" font-weight="600" fill="currentColor" letter-spacing="1.4">
+                  <textPath href="#b2b-stamp-circle" textLength="458" lengthAdjust="spacing">GHIȘEUL DE TRADUCERI · PARTENER B2B · DE · EN → RO · </textPath>
+                </text>
+                <text x="100" y="92" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" letter-spacing="2.2" fill="currentColor">FLUX</text>
+                <text x="100" y="121" text-anchor="middle" font-family="Source Serif 4, Georgia, serif" font-size="25" font-weight="700" fill="currentColor">B2B</text>
+              </svg>
+            </div>
+
+            <div class="mat-meta">
+              <span>UN PARTENER LA DRUM LUNG</span>
+              <span>01 / PARCURI AUTO</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-foot-strip">
+          <div class="hero-foot-items">
+            <span>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+              Prioritate pe loturi
+            </span>
+            <span>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+              Facturare centralizată
+            </span>
+            <span>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+              Traducători autorizați MJ
+            </span>
+          </div>
+          <a class="hero-scroll" href="#pachete">Tarife volum ↓</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Tarife orientative pe volum -->
+    <section id="pachete" class="section section-paper-alt">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <span class="kicker">01 / TARIFE DE VOLUM</span>
+            <h2>Tarife orientative, <em>pe dosar.</em></h2>
+          </div>
+          <p class="section-lead">Negociabile în funcție de volumul lunar.</p>
+        </div>
+
+        <div class="ledger-sheet">
+          <table class="ledger-table">
+            <caption class="sr-only">Tarife orientative de volum pentru parteneri B2B</caption>
+            <thead>
+              <tr>
+                <th scope="col">Pachet / Dosar</th>
+                <th scope="col">Include</th>
+                <th scope="col" class="col-price">Tarif orientativ</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="doc-title">
+                  <span class="doc-name-row">
+                    <span class="flag-pair" aria-hidden="true">
+                      <svg class="flag-sm"><use href="#flag-de"/></svg>
+                      <svg class="flag-sm"><use href="#flag-at"/></svg>
+                    </span>
+                    Dosar complet Germania / Austria
+                  </span>
+                </td>
+                <td class="doc-inst">Brief mic + Brief mare + Contract / Factură</td>
+                <td class="doc-price"><small>de la</small>115 lei</td>
+              </tr>
+              <tr>
+                <td class="doc-title">
+                  <span class="doc-name-row">
+                    <span class="flag-pair" aria-hidden="true">
+                      <svg class="flag-sm"><use href="#flag-uk"/></svg>
+                      <svg class="flag-sm"><use href="#flag-eu"/></svg>
+                    </span>
+                    Dosar complet UK / Licitații UE
+                  </span>
+                </td>
+                <td class="doc-inst">Certificat V5C + Factură achiziție</td>
+                <td class="doc-price"><small>de la</small>95 lei</td>
+              </tr>
+              <tr>
+                <td class="doc-title">
+                  <span class="doc-name-row">
+                    <svg class="flag-sm" aria-hidden="true"><use href="#flag-eu"/></svg>
+                    Certificat conformitate (COC)
+                  </span>
+                </td>
+                <td class="doc-inst">Tarif orientativ partener</td>
+                <td class="doc-price"><small>de la</small>70 lei</td>
+              </tr>
+              <tr>
+                <td class="doc-title">
+                  <span class="doc-name-row">
+                    <span class="flag-pair" aria-hidden="true">
+                      <svg class="flag-sm"><use href="#flag-de"/></svg>
+                      <svg class="flag-sm"><use href="#flag-uk"/></svg>
+                    </span>
+                    Volum recurent (10+ dosare / lună)
+                  </span>
+                </td>
+                <td class="doc-inst">Termene dedicate &amp; facturare lunară</td>
+                <td class="doc-price">ofertă dedicată</td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="ledger-foot">
+            Tarife orientative („de la”) pentru colaborări B2B recurente. Condițiile exacte și facturarea se stabilesc înainte de începerea colaborării.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Fluxul de lucru B2B -->
+    <section id="flux" class="section wrap">
+      <div class="section-head">
+        <div>
+          <span class="kicker">02 / FLUX DE LUCRU</span>
+          <h2>Simplu pentru <em>echipa ta.</em></h2>
+        </div>
+      </div>
+
+      <div class="steps-grid">
+        <article class="step-card">
+          <span class="step-num">01 · LOT DIGITAL</span>
+          <h3>Trimiteți pozele sau PDF-urile</h3>
+          <p>Pe un canal direct dedicat, fără drumuri și fără originale pentru traducere.</p>
+        </article>
+
+        <article class="step-card">
+          <span class="step-num">02 · PRIORITATE</span>
+          <h3>Termene clare pe lot</h3>
+          <p>Verificare gratuită inclusă și execuție predictibilă cu traducători autorizați MJ.</p>
+        </article>
+
+        <article class="step-card">
+          <span class="step-num">03 · CENTRALIZAT</span>
+          <h3>Livrare &amp; factură unică</h3>
+          <p>PDF-uri imediat ce sunt gata, originalele prin curier și facturare lunară sau pe lot.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 4. Formular solicitare parteneriat (previzualizare) -->
+    <section id="colaborare" class="section section-paper-alt">
+      <div class="wrap">
+        <div class="b2b-form-card">
+          <div class="fisa-card-head">
+            <div>
+              <span class="kicker kicker-emerald">03 / SOLICITĂ PARTENERIAT</span>
+              <h2>Stabilim fluxul potrivit volumului tău.</h2>
+            </div>
+            <span class="fisa-verify-pill">Colaborare B2B</span>
+          </div>
+
+          <div class="form-notice" role="status">
+            <strong>Formular B2B în pregătire.</strong> Trimiterea nu este încă activă; datele nu sunt transmise pe server.
+          </div>
+
+          <form id="b2b-form">
+            <fieldset>
+              <legend class="sr-only">Solicitare parteneriat B2B (previzualizare)</legend>
+
+              <div class="fisa-step">
+                <div class="fisa-step-title">
+                  <span class="fisa-step-num">1</span>
+                  <span>Volum estimat / lună</span>
+                </div>
+                <div class="chip-group" role="group" aria-label="Volum estimat lunar">
+                  <button type="button" class="chip-btn" data-b2b-volume="5-10" aria-pressed="true">5–10 mașini</button>
+                  <button type="button" class="chip-btn" data-b2b-volume="10-25" aria-pressed="false">10–25 mașini</button>
+                  <button type="button" class="chip-btn" data-b2b-volume="25+" aria-pressed="false">25+ mașini</button>
+                </div>
+              </div>
+
+              <div class="fisa-step">
+                <div class="fisa-step-title">
+                  <span class="fisa-step-num">2</span>
+                  <span>Limbi principale</span>
+                </div>
+                <div class="chip-group" role="group" aria-label="Limbi principale pentru parteneriat">
+                  <button type="button" class="chip-btn" data-b2b-lang="de" aria-pressed="false">
+                    <svg class="flag-sm" aria-hidden="true"><use href="#flag-de"/></svg>
+                    DE / AT
+                  </button>
+                  <button type="button" class="chip-btn" data-b2b-lang="en" aria-pressed="false">
+                    <svg class="flag-sm" aria-hidden="true"><use href="#flag-uk"/></svg>
+                    UK / UE
+                  </button>
+                  <button type="button" class="chip-btn" data-b2b-lang="both" aria-pressed="true">
+                    <span class="flag-pair" aria-hidden="true">
+                      <svg class="flag-sm"><use href="#flag-de"/></svg>
+                      <svg class="flag-sm"><use href="#flag-uk"/></svg>
+                    </span>
+                    Ambele (DE + EN)
+                  </button>
+                </div>
+              </div>
+
+              <div class="form-grid" style="margin-top: 20px;">
+                <label>
+                  Firmă / Parc auto <span class="required">*</span>
+                  <input type="text" name="company" disabled autocomplete="organization" placeholder="Denumire firmă" maxlength="120" required>
+                </label>
+                <label>
+                  CUI <span class="optional">· opțional</span>
+                  <input type="text" name="cui" disabled placeholder="RO..." maxlength="20">
+                </label>
+                <label>
+                  Persoană de contact <span class="required">*</span>
+                  <input type="text" name="contact_name" disabled autocomplete="name" placeholder="Nume complet" maxlength="120" required>
+                </label>
+                <label>
+                  Email firmă <span class="required">*</span>
+                  <input type="email" name="email" disabled autocomplete="email" placeholder="office@firma.ro" maxlength="254" required>
+                </label>
+                <label class="full">
+                  Telefon <span class="required">*</span>
+                  <input type="tel" name="phone" disabled autocomplete="tel" placeholder="07xx xxx xxx" maxlength="30" required>
+                </label>
+                <label class="full">
+                  Observații <span class="optional">· opțional</span>
+                  <textarea name="notes" rows="3" maxlength="2000" disabled placeholder="Ex: termen dorit, tipuri uzuale de acte, localitate livrare."></textarea>
+                </label>
+              </div>
+
+              <button type="submit" class="btn btn-primary order-submit" disabled>Trimite solicitarea B2B ↗</button>
+            </fieldset>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <span>© 2026 Ghișeul de Traduceri · B2B</span>
+      <div class="footer-links">
+        <a href="index.html">Acasă</a>
+        <a href="index.html#tarife">Tarife</a>
+        <a href="comanda.html">Formular</a>
+        <a href="https://anpc.ro/" target="_blank" rel="noopener noreferrer">ANPC ↗</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

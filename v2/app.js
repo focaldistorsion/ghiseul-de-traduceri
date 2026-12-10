@@ -237,3 +237,18 @@ if (fisaDocsList) {
   renderFisaChecklist();
   updateFisaSummary();
 }
+
+// B2B page volume & language selector pills
+function wireExclusivePills(selector) {
+  const pills = [...document.querySelectorAll(selector)];
+  pills.forEach(pill => {
+    pill.addEventListener('click', () => {
+      pills.forEach(other => {
+        other.setAttribute('aria-pressed', String(other === pill));
+      });
+    });
+  });
+}
+
+wireExclusivePills('[data-b2b-volume]');
+wireExclusivePills('[data-b2b-lang]');
